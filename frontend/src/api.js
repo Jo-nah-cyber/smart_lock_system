@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "",
+  baseURL: "http://localhost:8080",
   headers: {
     "Content-Type": "application/json"
   }
@@ -16,8 +16,8 @@ api.interceptors.request.use((config) => {
 });
 
 export const AuthApi = {
-  login: (phone) => api.post("/auth/login", { phone }),
-  verifyOtp: (phone, otp) => api.post("/auth/verify-otp", { phone, otp })
+  login: (phone) => api.post("/api/auth/login", { phone }),
+  verifyOtp: (phone, otp) => api.post("/api/auth/verify-otp", { phone, otp })
 };
 
 export const CatalogApi = {
